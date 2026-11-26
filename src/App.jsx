@@ -1,5 +1,4 @@
 import { BrowserRouter, Route, Routes } from "react-router-dom";
-import { useState, useEffect } from "react";
 import { Navigate } from "react-router-dom";
 
 import Product from "./pages/Product.jsx";
@@ -12,31 +11,13 @@ import CityList from "./components/CityList.jsx";
 import CountryList from "./components/CountryList.jsx";
 import City from "./components/City.jsx";
 import Form from "./components/Form.jsx";
+import { CityProvider } from "./contexts/CityContext.jsx";
 
-const BASEURL = "http://localhost:9000";
 
 function App() {
-  const [cities, setCities] = useState([]);
-  const [laoding, setLoading] = useState(false);
-
-  useEffect(function () {
-    async function fetchCities() {
-      try {
-        setLoading(true);
-        const res = await fetch(`${BASEURL}/cities`);
-        const data = await res.json();
-        setCities(data);
-      } catch (error) {
-        alert("Error fetching cities data: " + error.message);
-      } finally {
-        setLoading(false);
-      }
-    }
-    fetchCities()
-  }, []);
 
   return (
-    <>
+    <CityProvider>
       <BrowserRouter>
         <Routes>
           <Route path="/" element={<Homepage />} />
@@ -46,9 +27,9 @@ function App() {
           {/* Nested routes for the app */}
           <Route path="app" element={<AppLayout />}>
             <Route index element={<Navigate replace to="cities"/>} />
-            <Route path="cities" element={<CityList cities={cities} isloading={laoding} />} />
+            <Route path="cities" element={<CityList />} />
               <Route path="cities/:id" element={<City/>}/>
-            <Route path="countries" element={<CountryList cities={cities} isloading={laoding} />} />
+            <Route path="countries" element={<CountryList />} />
             <Route path="form" element={<Form/>} />
           </Route>
           <Route path="login" element={<Login />} />
@@ -56,7 +37,7 @@ function App() {
           <Route />
         </Routes>
       </BrowserRouter>
-    </>
+    </CityProvider>
   );
 }
 
