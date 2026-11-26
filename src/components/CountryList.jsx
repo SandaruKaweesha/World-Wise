@@ -4,13 +4,17 @@ import PropTypes from "prop-types";
 import styles from "./CountryList.module.css";
 import Message from "./Message";
 import CountryItem from "./CountryItem";
+import { useCities } from "../contexts/CityContext.jsx";
 
 CountryList.propTypes = {
   cities: PropTypes.array.isRequired,
   isloading: PropTypes.bool,
 };
 
-function CountryList({ cities, isloading }) {
+function CountryList() {
+      // Accessing cities and isloading from the CityContext using the custom hook
+    const {cities, isloading} = useCities();
+
   if (isloading) {
     return <Spinner />;
   }

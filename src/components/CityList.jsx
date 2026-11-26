@@ -4,6 +4,8 @@ import Spinner from './Spinner'
 import CityItem from './CityItem'
 import PropTypes from 'prop-types'
 import Message from './Message'
+import { useCities } from '../contexts/CityContext.jsx'
+
 
 
 CityList.propTypes = {
@@ -11,8 +13,10 @@ CityList.propTypes = {
     isloading: PropTypes.bool
 }
 
-function CityList({ cities, isloading }) {
-  
+function CityList() {
+    // Accessing cities and isloading from the CityContext using the custom hook
+    const {cities, isloading} = useCities();
+
     if(isloading) {
         return <Spinner/>
     }

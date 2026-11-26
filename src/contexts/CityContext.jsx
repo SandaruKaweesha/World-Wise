@@ -6,7 +6,7 @@ const CityContext = createContext();
 
 function CityProvider({ children }) {
   const [cities, setCities] = useState([]);
-  const [laoding, setLoading] = useState(false);
+  const [isloading, setLoading] = useState(false);
 
   useEffect(function () {
     async function fetchCities() {
@@ -25,13 +25,23 @@ function CityProvider({ children }) {
   }, []);
 
   return(
-     <CityContext.Provider values={{
+     <CityContext.Provider value={{
         cities,
-        laoding
+        isloading
      }}>
         {children}
      </CityContext.Provider>
   )
 }
 
-export { CityProvider};
+// This is a custom hook that allows components to access the CityContext
+function useCities(){
+  const context=useContext(CityContext);
+  if(context===undefined){
+    throw new Error("useCities must be used within a CityProvider");
+  }
+  return context; 
+
+}
+
+export { CityProvider, useCities};
