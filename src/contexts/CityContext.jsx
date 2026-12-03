@@ -42,18 +42,33 @@ function CityProvider({ children }) {
     try {
       setLoading(true);
       // Create the POST request to the backend to create a new city
-      const res = await fetch(`${BASEURL}/cities`,{
+      const res = await fetch(`${BASEURL}/cities`, {
         method: "POST",
-        body: JSON.stringify(newCity), 
+        body: JSON.stringify(newCity),
         headers: {
           "Content-Type": "application/json",
-        }
+        },
       });
       const data = await res.json();
-      setCurrentCity(data);
+      setCities((cities) => [...cities, data]);
       console.log("New city created:", data);
     } catch (error) {
       alert("Error fetching cities data: " + error.message);
+    } finally {
+      setLoading(false);
+    }
+  }
+
+  async function deleteCity(id) {
+    try {
+      setLoading(true);
+      // Create the DELETE request to the backend to delete a city
+      await fetch(`${BASEURL}/cities/${id}`, {
+        method: "DELETE",
+      });
+      setCities((cities) => cities.filter((city) => city.id !== id));
+    } catch (error) {
+      alert("There was an error deleting the city: " + error.message);
     } finally {
       setLoading(false);
     }
@@ -66,7 +81,8 @@ function CityProvider({ children }) {
         isloading,
         currentCity,
         getCityById,
-        createCity
+        createCity,
+        deleteCity,
       }}
     >
       {children}

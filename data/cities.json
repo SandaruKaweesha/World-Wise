@@ -25,18 +25,6 @@
       "id": "17806751"
     },
     {
-      "cityName": "Berlin",
-      "country": "Germany",
-      "emoji": "💷",
-      "date": "2027-02-12T09:24:11.863Z",
-      "notes": "Amazing 😃",
-      "position": {
-        "lat": 52.53586782505711,
-        "lng": 13.376933665713324
-      },
-      "id": "98443197"
-    },
-    {
       "cityName": "Castello de la Plana",
       "country": "ES",
       "emoji": "🇪🇸",
@@ -47,6 +35,18 @@
         "lng": "-0.00945896687614356"
       },
       "id": "Xh--DQwTUWg"
+    },
+    {
+      "cityName": "Castello de la Plana",
+      "country": "ES",
+      "emoji": "🇪🇸",
+      "date": "2026-12-03T14:32:35.181Z",
+      "notes": "",
+      "position": {
+        "lat": "39.99103058138375",
+        "lng": "-0.002604643621264558"
+      },
+      "id": "rEUnEl_b9d0"
     }
   ],
   "$schema": "./node_modules/json-server/schema.json"
