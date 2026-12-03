@@ -1,10 +1,13 @@
 // "https://api.bigdatacloud.net/data/reverse-geocode-client?latitude=0&longitude=0"
 
-import { useState } from "react";
+import { useState, useEffect } from "react";
+import { useUrlPosition } from "../hooks/useUrlPosition.js";
 
 import styles from "./Form.module.css";
 import Button from "./Button";
 import BackButton from "./BackButton";
+import Message from "./Message"; 
+import Spinner from "./Spinner";
 
 export function convertToEmoji(countryCode) {
   const codePoints = countryCode
@@ -14,12 +17,54 @@ export function convertToEmoji(countryCode) {
   return String.fromCodePoint(...codePoints);
 }
 
+const BASE_URL = "https://api.bigdatacloud.net/data/reverse-geocode-client";
 function Form() {
-  
+  const [isLoadingGeoCoding, setIsLoadingGeoCoding] = useState(false);
+
+  const [lat, lng] = useUrlPosition();
+
+
   const [cityName, setCityName] = useState("");
   const [country, setCountry] = useState("");
   const [date, setDate] = useState(new Date());
   const [notes, setNotes] = useState("");
+  const [emoji, setEmoji] = useState("");
+  const [geoCodingError, setGeoCodingError] = useState("");
+
+  useEffect(
+    function () {
+      async function fetchCityData() {
+        try {
+          setIsLoadingGeoCoding(true);
+          setGeoCodingError("");
+          const res = await fetch(
+            `${BASE_URL}?latitude=${lat}&longitude=${lng}`,
+          );
+          const data = await res.json();
+
+          if (!data.countryCode)
+            throw new Error(
+              "No country found for this location So cliked on the map   ",
+            );
+
+          setCityName(data.city || data.locality || "");
+          setCountry(data.countryCode);
+          setEmoji(convertToEmoji(data.countryCode));
+        } catch (error) {
+          setGeoCodingError(error.message);
+        } finally {
+          setIsLoadingGeoCoding(false);
+        }
+      }
+
+      fetchCityData();
+    },
+    [lat, lng],
+  );
+
+  if(isLoadingGeoCoding) return <Spinner/>
+
+  if(geoCodingError) return <Message message={geoCodingError}/>
 
   return (
     <form className={styles.form}>
@@ -30,7 +75,7 @@ function Form() {
           onChange={(e) => setCityName(e.target.value)}
           value={cityName}
         />
-        {/* <span className={styles.flag}>{emoji}</span> */}
+        <span className={styles.flag}>{emoji}</span>
       </div>
 
       <div className={styles.row}>
@@ -53,9 +98,7 @@ function Form() {
 
       <div className={styles.buttons}>
         <Button type="primary">Add</Button>
-        <BackButton>
-           
-        </BackButton>
+        <BackButton></BackButton>
       </div>
     </form>
   );

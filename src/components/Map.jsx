@@ -1,33 +1,47 @@
 import { useState, useEffect } from "react";
-import { useNavigate, useSearchParams } from "react-router-dom";
+import { useNavigate } from "react-router-dom";
 import { MapContainer, TileLayer, Marker, Popup } from "react-leaflet";
 import { useCities } from "../contexts/CityContext.jsx";
-import { useMap ,useMapEvent} from "react-leaflet/hooks";
+import { useMap, useMapEvent } from "react-leaflet/hooks";
+import { useGeolocation } from "../hooks/useGeolocation.js";
+import { useUrlPosition } from "../hooks/useUrlPosition.js";
 
 import styles from "./Map.module.css";
+import Button from "./Button.jsx";
 
 function Map() {
-
   const { cities } = useCities();
-
-  const [searchParams] = useSearchParams();
-
-  // Still there is a bug here, if the user navigates to the map page without any search params, the map will crash because the lat and lng will be NaN. We need to handle this case.
-  const mapLng = Number(searchParams.get("lng"));
-  const mapLat = Number(searchParams.get("lat"));
+  const [mapPosition, setMapPosition] = useState([40, 0]);
+  const {
+    isLoading: isLoadingPostion,
+    position: geolocationPosition,
+    getPosition,
+  } = useGeolocation();
+  
+  const [mapLat,mapLng]= useUrlPosition();
 
   console.log("mapLat", mapLat);
   console.log("mapLng", mapLng);
 
   // const [mapPosition, setMapPosition] = useState([mapLat, mapLng]);
-  const [mapPosition,setMapPosition] = useState([40, 0]);
 
   useEffect(() => {
     if (mapLat && mapLng) setMapPosition([mapLat, mapLng]);
   }, [mapLat, mapLng]);
 
+  useEffect(() => {
+    if (mapLat && mapLng) {
+      setMapPosition([geolocationPosition.lat, geolocationPosition.lng]);
+    }
+  }, [geolocationPosition]);
+
   return (
     <div className={styles.mapContainer}>
+      {!geolocationPosition && (
+        <Button type="position" onClick={getPosition}>
+          {isLoadingPostion ? "Loading" : "Use your position"}
+        </Button>
+      )}
       <MapContainer
         center={mapPosition}
         zoom={13}
@@ -49,7 +63,7 @@ function Map() {
           </Marker>
         ))}
         <ChangeCenter position={mapPosition} />
-        <DetectMapClick/>
+        <DetectMapClick />
       </MapContainer>
     </div>
   );
@@ -61,16 +75,16 @@ function ChangeCenter({ position }) {
   return null;
 }
 
-
 function DetectMapClick() {
   const navigate = useNavigate();
 
-
   useMapEvent({
-    click: e=>{
+    click: (e) => {
       console.log(e);
-      navigate(`form?=${e.latlng.lat}&lng=${e.latlng.lng}`);}
-  })
+      // navigate(`form?=${e.latlng.lat}&lng=${e.latlng.lng}`);
+      navigate(`/app/form?lat=${e.latlng.lat}&lng=${e.latlng.lng}`);
+    },
+  });
 }
 
 export default Map;
