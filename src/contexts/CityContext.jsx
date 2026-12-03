@@ -1,46 +1,101 @@
-import { createContext, useContext, useState, useEffect } from "react";
+import {
+  createContext,
+  useContext,
+  useEffect,
+  useReducer,
+} from "react";
 
 const BASEURL = "http://localhost:9000";
 
 const CityContext = createContext();
 
+const initialState = {
+  cities: [],
+  isloading: false,
+  currentCity: {},
+  error: "",
+};
+
+function reducer(state, action) {
+  switch (action.type) {
+    case "loading":
+      return { ...state, isloading: true };
+
+    case "cities/loaded":
+      return { ...state, isloading: false, currentCity: action.payload };
+
+    case "city/created":
+      return {
+        ...state,
+        isloading: false,
+        cities: [...state.cities, action.payload],
+        currentCity: action.payload,
+      };
+
+    case "city/deleted":
+      return {
+        ...state,
+        isloading: false,
+        cities: state.cities.filter((city) => city.id !== action.payload),
+        currentCity:{}
+      };
+
+    case "rejected":
+      return { ...state, isloading: false, error: action.payload };
+
+    default:
+      throw new Error(`Unknown action type: ${action.type}`);
+  }
+}
+
 function CityProvider({ children }) {
-  const [cities, setCities] = useState([]);
-  const [isloading, setLoading] = useState(false);
-  const [currentCity, setCurrentCity] = useState({});
+  const [{ cities, isloading, currentCity,error }, dispatch] = useReducer(
+    reducer,
+    initialState,
+  );
+
+  // const [cities, setCities] = useState([]);
+  // const [isloading, setLoading] = useState(false);
+  // const [currentCity, setCurrentCity] = useState({});
 
   useEffect(function () {
     async function fetchCities() {
+      dispatch({ type: "loading" });
       try {
-        setLoading(true);
         const res = await fetch(`${BASEURL}/cities`);
         const data = await res.json();
-        setCities(data);
+        dispatch({ type: "cities/loaded", payload: data });
       } catch (error) {
-        alert("Error fetching cities data: " + error.message);
-      } finally {
-        setLoading(false);
+        dispatch({
+          type: "rejected",
+          payload: "there was an error fetching cities data: " + error.message,
+        });
       }
     }
     fetchCities();
   }, []);
 
   async function getCityById(id) {
+    
+    if(Number(id===currentCity.id)) return;
+
+    dispatch({ type: "loading" });
+    
     try {
-      setLoading(true);
       const res = await fetch(`${BASEURL}/cities/${id}`);
       const data = await res.json();
-      setCurrentCity(data);
+      dispatch({ type: "cities/loaded", payload: data });
     } catch (error) {
-      alert("Error fetching cities data: " + error.message);
-    } finally {
-      setLoading(false);
+      dispatch({
+        type: "rejected",
+        payload: "there was an error loading the city: " + error.message,
+      });
     }
   }
 
   async function createCity(newCity) {
+    dispatch({ type: "loading" });
     try {
-      setLoading(true);
       // Create the POST request to the backend to create a new city
       const res = await fetch(`${BASEURL}/cities`, {
         method: "POST",
@@ -50,27 +105,28 @@ function CityProvider({ children }) {
         },
       });
       const data = await res.json();
-      setCities((cities) => [...cities, data]);
-      console.log("New city created:", data);
+      dispatch({ type: "city/created", payload: data });
     } catch (error) {
-      alert("Error fetching cities data: " + error.message);
-    } finally {
-      setLoading(false);
+      dispatch({
+        type: "rejected",
+        payload: "there was an error creating the city: " + error.message,
+      });
     }
   }
 
   async function deleteCity(id) {
+    dispatch({ type: "loading" });
     try {
-      setLoading(true);
       // Create the DELETE request to the backend to delete a city
       await fetch(`${BASEURL}/cities/${id}`, {
         method: "DELETE",
       });
-      setCities((cities) => cities.filter((city) => city.id !== id));
+      dispatch({ type: "city/deleted", payload: id });
     } catch (error) {
-      alert("There was an error deleting the city: " + error.message);
-    } finally {
-      setLoading(false);
+      dispatch({
+        type: "rejected",
+        payload: "there was an error deleting the city: " + error.message,
+      });
     }
   }
 
@@ -83,6 +139,8 @@ function CityProvider({ children }) {
         getCityById,
         createCity,
         deleteCity,
+        error
+
       }}
     >
       {children}

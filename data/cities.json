@@ -47,6 +47,30 @@
         "lng": "-0.002604643621264558"
       },
       "id": "rEUnEl_b9d0"
+    },
+    {
+      "cityName": "Castello de la Plana",
+      "country": "ES",
+      "emoji": "🇪🇸",
+      "date": "2026-12-03T19:13:53.058Z",
+      "notes": "",
+      "position": {
+        "lat": "40.00576796672953",
+        "lng": "-0.04222869873046876"
+      },
+      "id": "31DVTDY6SQg"
+    },
+    {
+      "cityName": "Borriol",
+      "country": "ES",
+      "emoji": "🇪🇸",
+      "date": "2026-12-03T19:18:25.102Z",
+      "notes": "",
+      "position": {
+        "lat": "40.04705537254591",
+        "lng": "-0.12737274169921878"
+      },
+      "id": "cE6t9UHbfXo"
     }
   ],
   "$schema": "./node_modules/json-server/schema.json"
