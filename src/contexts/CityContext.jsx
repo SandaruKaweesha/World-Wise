@@ -38,13 +38,35 @@ function CityProvider({ children }) {
     }
   }
 
+  async function createCity(newCity) {
+    try {
+      setLoading(true);
+      // Create the POST request to the backend to create a new city
+      const res = await fetch(`${BASEURL}/cities`,{
+        method: "POST",
+        body: JSON.stringify(newCity), 
+        headers: {
+          "Content-Type": "application/json",
+        }
+      });
+      const data = await res.json();
+      setCurrentCity(data);
+      console.log("New city created:", data);
+    } catch (error) {
+      alert("Error fetching cities data: " + error.message);
+    } finally {
+      setLoading(false);
+    }
+  }
+
   return (
     <CityContext.Provider
       value={{
         cities,
         isloading,
         currentCity,
-        getCityById
+        getCityById,
+        createCity
       }}
     >
       {children}
