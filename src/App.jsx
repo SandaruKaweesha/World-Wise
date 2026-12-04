@@ -12,12 +12,13 @@ import CountryList from "./components/CountryList.jsx";
 import City from "./components/City.jsx";
 import Form from "./components/Form.jsx";
 import { CityProvider } from "./contexts/CityContext.jsx";
+import { AuthProvider } from "./contexts/FakeAuthContext.jsx";
 
 
 function App() {
 
   return (
-    <CityProvider>
+    <AuthProvider>    <CityProvider>
       <BrowserRouter>
         <Routes>
           <Route path="/" element={<Homepage />} />
@@ -38,6 +39,8 @@ function App() {
         </Routes>
       </BrowserRouter>
     </CityProvider>
+    </AuthProvider>
+
   );
 }
 

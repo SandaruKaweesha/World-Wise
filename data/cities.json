@@ -71,6 +71,138 @@
         "lng": "-0.12737274169921878"
       },
       "id": "cE6t9UHbfXo"
+    },
+    {
+      "cityName": "Castello de la Plana",
+      "country": "ES",
+      "emoji": "🇪🇸",
+      "date": "2026-12-04T07:28:48.466Z",
+      "notes": "",
+      "position": {
+        "lat": "39.99405726824212",
+        "lng": "0.004763753877727873"
+      },
+      "id": "3qDrexTpjbY"
+    },
+    {
+      "cityName": "Castello de la Plana",
+      "country": "ES",
+      "emoji": "🇪🇸",
+      "date": "2026-12-04T07:29:10.838Z",
+      "notes": "",
+      "position": {
+        "lat": "40.016029624046716",
+        "lng": "0.00150795033164286"
+      },
+      "id": "ElaxXcaq7c8"
+    },
+    {
+      "cityName": "Castello de la Plana",
+      "country": "ES",
+      "emoji": "🇪🇸",
+      "date": "2026-12-04T07:29:14.853Z",
+      "notes": "",
+      "position": {
+        "lat": "40.00588971969256",
+        "lng": "-0.0151110539011734"
+      },
+      "id": "pqoBEVrKKUc"
+    },
+    {
+      "cityName": "Castello de la Plana",
+      "country": "ES",
+      "emoji": "🇪🇸",
+      "date": "2026-12-04T07:31:36.443Z",
+      "notes": "",
+      "position": {
+        "lat": "40.010767428395",
+        "lng": "-0.00003427240069742155"
+      },
+      "id": "fKVj2YBwa3k"
+    },
+    {
+      "cityName": "Castello de la Plana",
+      "country": "ES",
+      "emoji": "🇪🇸",
+      "date": "2026-12-04T07:31:39.416Z",
+      "notes": "",
+      "position": {
+        "lat": "40.00049838143776",
+        "lng": "0.0068200508541815825"
+      },
+      "id": "LJ3oIpZnL3g"
+    },
+    {
+      "cityName": "Castello de la Plana",
+      "country": "ES",
+      "emoji": "🇪🇸",
+      "date": "2026-12-04T07:31:43.419Z",
+      "notes": "",
+      "position": {
+        "lat": "39.993398982336025",
+        "lng": "-0.0012216471470427594"
+      },
+      "id": "0Ta8OPhMNA8"
+    },
+    {
+      "cityName": "Castello de la Plana",
+      "country": "ES",
+      "emoji": "🇪🇸",
+      "date": "2026-12-04T07:32:14.174Z",
+      "notes": "",
+      "position": {
+        "lat": "39.98971861285356",
+        "lng": "-0.015287264711856265"
+      },
+      "id": "uN44o_qbTdU"
+    },
+    {
+      "cityName": "Castellote",
+      "country": "ES",
+      "emoji": "🇪🇸",
+      "date": "2026-12-04T07:32:25.858Z",
+      "notes": "",
+      "position": {
+        "lat": "40.801076212767185",
+        "lng": "-0.28624626968334127"
+      },
+      "id": "skjNSlu2Vm8"
+    },
+    {
+      "cityName": "Ksar el Hirane",
+      "country": "DZ",
+      "emoji": "🇩🇿",
+      "date": "2026-12-04T07:32:34.072Z",
+      "notes": "",
+      "position": {
+        "lat": "33.85404733123027",
+        "lng": "3.1764844829596948"
+      },
+      "id": "9GKxD4bf8z0"
+    },
+    {
+      "cityName": "Castello de la Plana",
+      "country": "ES",
+      "emoji": "🇪🇸",
+      "date": "2026-12-04T07:35:26.737Z",
+      "notes": "",
+      "position": {
+        "lat": "40.010898988231055",
+        "lng": "0.005963260447319208"
+      },
+      "id": "hZ8y58dw2uw"
+    },
+    {
+      "cityName": "Castello de la Plana",
+      "country": "ES",
+      "emoji": "🇪🇸",
+      "date": "2026-12-04T07:35:52.455Z",
+      "notes": "",
+      "position": {
+        "lat": "40.00418911329118",
+        "lng": "-0.002947359784013504"
+      },
+      "id": "GNNrNN57TWc"
     }
   ],
   "$schema": "./node_modules/json-server/schema.json"
